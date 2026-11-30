@@ -71,7 +71,7 @@
       <li><button class="chip chip--active" data-type="all">All</button></li>
       <li><button class="chip" data-type="pdf">PDFs</button></li>
       <li><button class="chip" data-type="notes">Notes</button></li>
-      <li><button class="chip" data-type="pdf">Slides</button></li>
+      <li><button class="chip" data-type="slides">Slides</button></li>
       <li><button class="chip" data-type="links">Links</button></li>
     </ul>
 
@@ -185,5 +185,16 @@
   </form>
 </dialog>
 
+<dialog class="modal" id="delete-modal" aria-labelledby="delete-modal-title">
+  <form class="modal__form" id="delete-form">
+    <h2 class="modal__title" id="delete-modal-title">Delete material?</h2>
+    <p class="modal__text" id="delete-text">This can't be undone.</p>
+
+    <div class="modal__actions">
+      <button type="button" class="btn btn--outline" id="delete-cancel">Cancel</button>
+      <button type="submit" class="btn btn--danger">Delete</button>
+    </div>
+  </form>
+</dialog>
 </body>
 </html>

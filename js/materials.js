@@ -18,9 +18,15 @@ const materialError = document.querySelector("#material-error");
 const materialCancelBtn = document.querySelector("#material-cancel");
 const materialTitle = document.querySelector("#material-title");
 const materialAdd = document.querySelector(".material--add");
+const materialGrid = document.querySelector('.material-grid')
 const addMaterialBtns = document.querySelectorAll(".material__add, .material--add",);
 const chips = document.querySelectorAll('.chip')
 const searchInput = document.querySelector('.search')
+const deleteModal  = document.querySelector('#delete-modal')
+const deleteTitle  = document.querySelector('#delete-modal-title')
+const deleteCancel = document.querySelector('#delete-cancel')
+const deleteForm = document.querySelector('#delete-form')
+
 
 
 // The saved list of folder names (an empty list on the first visit)
@@ -29,12 +35,16 @@ const folders = load("allFolders", []);
 // The saved list of material objects (an empty list on the first visit)
 const materials = load("materials", []);
 
+//Lables for material type
 const labels = {
   pdf: 'PDF',
   notes: 'Notes',
   slides: 'Slides',
   link: 'Link',
 }
+
+//Temp assignment of the id to be deleted
+let idToDelete =  null
 
 // Draws ONE folder pill on the page
 const generateFolderMarkup = function (folderName) {
@@ -138,15 +148,10 @@ const generateMaterialMarkup  = function(material) {
         <h2 class="material__title">${material.title}</h2>
         <p class="material__folder">${material.folder}</p>
         <p class="material__meta"><span>${material.status}</span><span>${new Date(material.addedAt).toLocaleDateString()}</span></p>
-      </li>
+        <button type="button" class="material__delete" data-id="${material.id}" aria-label="Delete ${material.title}">×</button>
   `
   materialAdd.closest('li').insertAdjacentHTML('beforebegin', markup)
 }
-
-// On page load: draw every saved material once
-// const renderMaterial = function () {
-//   materials.forEach((material) => generateMaterialMarkup(material))
-// };
 
 addMaterialBtns.forEach((btn) =>
   btn.addEventListener("click", openMaterialModal),
@@ -282,5 +287,48 @@ searchInput.addEventListener('input', function() {
    renderMaterials();
 })
 
-// renderMaterial();
+//Event listener on the material-grid
+materialGrid.addEventListener('click', function(e) {
+  const deleteButton = e.target.closest('.material__delete')
+
+  if(!deleteButton)return
+
+  deleteModal.showModal()
+  
+  idToDelete = +deleteButton.dataset.id
+
+  const selectedMaterial = materials.find(mat => mat.id === idToDelete)
+
+   deleteTitle.textContent =  `Delete "${selectedMaterial.title}"?`
+})
+
+deleteCancel.addEventListener('click', function() {
+  deleteModal.close()
+})
+
+deleteForm.addEventListener('submit', function(e) {
+  e.preventDefault()
+
+  const index = materials.findIndex(material => material.id === idToDelete)
+
+  if(index === -1) {
+    deleteModal.close()
+    return
+  } 
+
+  materials.splice(index, 1)
+
+  save('materials', materials)
+
+   deleteModal.close()
+
+   renderMaterials()
+
+})
+
+deleteModal.addEventListener('close', function () {
+  idToDelete = null
+})
+
+
 renderMaterials();
