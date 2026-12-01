@@ -141,17 +141,33 @@ const openMaterialModal = function () {
   materialModal.showModal();
 };
 
-const generateMaterialMarkup  = function(material) {
+const generateMaterialMarkup = function (material) {
+  // Only treat it as a link if it really starts with http
+  const hasLink = material.link.startsWith("http");
+
+  // A clickable title if there's a link, plain text if not
+  const titleHtml = hasLink
+    ? `<a href="${material.link}" target="_blank" rel="noopener">${material.title}</a>`
+    : material.title;
+
+  // A note preview if there's a note, nothing if not
+  const noteHtml = material.note
+    ? `<p class="material__note">${material.note}</p>`
+    : "";
+
   const markup = `
-      <li class="material">
-        <span class="material__type material__type--${material.type}">${labels[material.type]}</span>
-        <h2 class="material__title">${material.title}</h2>
-        <p class="material__folder">${material.folder}</p>
-        <p class="material__meta"><span>${material.status}</span><span>${new Date(material.addedAt).toLocaleDateString()}</span></p>
-        <button type="button" class="material__delete" data-id="${material.id}" aria-label="Delete ${material.title}">×</button>
-  `
-  materialAdd.closest('li').insertAdjacentHTML('beforebegin', markup)
-}
+    <li class="material">
+      <span class="material__type material__type--${material.type}">${labels[material.type]}</span>
+      <button type="button" class="material__delete" data-id="${material.id}" aria-label="Delete ${material.title}">×</button>
+      <h2 class="material__title">${titleHtml}</h2>
+      <p class="material__folder">${material.folder}</p>
+      ${noteHtml}
+      <p class="material__meta"><span>${material.status}</span><span>${new Date(material.addedAt).toLocaleDateString()}</span></p>
+    </li>
+  `;
+
+  document.querySelector(".material--add").closest("li").insertAdjacentHTML("beforebegin", markup);
+};
 
 addMaterialBtns.forEach((btn) =>
   btn.addEventListener("click", openMaterialModal),
