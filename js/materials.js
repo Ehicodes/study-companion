@@ -248,6 +248,7 @@ document.querySelectorAll(".material-grid > li.material").forEach(card => {
   generateMaterialMarkup(material)
  })
 
+  updateCounts()
 }
 
  // Type chips
@@ -323,12 +324,21 @@ deleteForm.addEventListener('submit', function(e) {
    deleteModal.close()
 
    renderMaterials()
-
 })
 
 deleteModal.addEventListener('close', function () {
   idToDelete = null
 })
+
+  const updateCounts = function() {
+    document.querySelectorAll('.folder-pill').forEach((pill) => {
+      const pillFoldername = pill.dataset.folder
+
+      const count =  pillFoldername === '' ? materials.length : materials.filter((material) => material.folder === pillFoldername).length
+ 
+      pill.querySelector('.folder-pill__count').textContent = count
+    })
+  }
 
 
 renderMaterials();
