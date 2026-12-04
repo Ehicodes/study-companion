@@ -316,6 +316,17 @@
   outline-offset: 2px;
 }
 
+.session-form__error {
+  margin-top: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--rose-deep);
+}
+
+.session-form__error[hidden] {
+  display: none;
+}
+
 .session-form__summary {
   margin-top: 1.4rem;
   padding: 1rem 1.2rem;

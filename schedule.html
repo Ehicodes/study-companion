@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/schedule.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/schedule.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
 <body class="app">
@@ -142,8 +144,7 @@
       <section class="panel session-form" id="new-session" aria-labelledby="form-title">
         <h2 class="session-form__title" id="form-title">New study session</h2>
 
-        <form class="form">
-
+        <form class="form" id="session-form" novalidate>
           <div class="field">
             <label class="field__label" for="subject">Subject</label>
             <select class="field__control" id="subject" name="subject">
@@ -189,7 +190,9 @@
             <span class="toggle__switch" aria-hidden="true"></span>
           </label>
 
-          <p class="session-form__summary">JavaScript · Mon, Wed, Fri · 7:00 PM · 1 hour</p>
+          <p class="session-form__summary" id="session-summary">JavaScript · Mon, Wed, Fri · 7:00 PM · 1 hour</p>
+
+          <p class="session-form__error" id="session-error" role="alert" hidden></p>
 
           <button class="btn btn--primary session-form__save" type="submit">Save session</button>
         </form>
