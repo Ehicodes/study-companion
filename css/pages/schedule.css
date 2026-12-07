@@ -123,19 +123,19 @@
   color: var(--slate);
 }
 
-.slot--js {
+.slot--c0 {
   background-color: var(--highlight-soft);
 }
 
-.slot--csc {
+.slot--c1 {
   background-color: var(--sky-soft);
 }
 
-.slot--mass {
+.slot--c2 {
   background-color: var(--mint-soft);
 }
 
-.slot--exam {
+.slot--c3 {
   background-color: var(--rose-soft);
 }
 
@@ -158,19 +158,19 @@
   border-radius: 0.3rem;
 }
 
-.legend__swatch--js {
+	.legend__swatch--c0 {
   background-color: var(--gold-soft);
 }
 
-.legend__swatch--csc {
+	.legend__swatch--c1 {
   background-color: var(--slate);
 }
 
-.legend__swatch--mass {
+	.legend__swatch--c2 {
   background-color: var(--mint);
 }
 
-.legend__swatch--exam {
+	.legend__swatch--c3 {
   background-color: var(--rose-soft);
 }
 
@@ -485,20 +485,20 @@
     opacity: 0.85;
   }
 
-  .slot--js {
+  .slot--c0 {
     color: #6b4e00;
   }
 
-  .slot--csc {
+  .slot--c1 {
     color: var(--sky);
   }
 
-  .slot--mass {
+.slot--c2 {
     color: var(--mint-deep);
   }
 
-  .slot--exam {
-    color: var(--rose);
+  .slot--c3 {
+    color: var(--rose--deep);
   }
 
   .legend {

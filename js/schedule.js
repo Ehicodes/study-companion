@@ -2,8 +2,13 @@
 
 const sessionForm = document.querySelector("#session-form");
 const sessionError = document.querySelector("#session-error");
+const weekDays = document.querySelector('#week-days')
+const weekRange = document.querySelector('#week-range')
+const dayKeys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+const dayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-// The saved list of sessions (an empty list on the first visit)
+
+// The saved list of sessions (an empty list on the first visit
 const sessions = load("sessions", []);
 
 // Show or hide the red message
@@ -67,3 +72,51 @@ sessionForm.addEventListener("submit", function (e) {
 
 // Clear the error as soon as the user changes anything in the form
 sessionForm.addEventListener("change", clearSessionError);
+
+// The week
+
+// A date written like "12 Oct"
+const formatDate = function (date) {
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+};
+
+// The Monday of the current week
+const getMonday = function () {
+  const today = new Date();
+  const monday = new Date(today);
+  // getDay() is 0 for Sunday, 1 for Monday... so this counts the days back to Monday
+  monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  return monday;
+};
+
+const renderWeek = function () {
+  const today = new Date();
+  const monday = getMonday();
+
+  // Clear the old days, then draw all seven
+  weekDays.innerHTML = "";
+
+  dayKeys.forEach(function (key, i) {
+    // This day's date: Monday plus i days
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + i);
+
+    const isToday = date.toDateString() === today.toDateString();
+
+    const markup = `
+      <li class="day ${isToday ? "day--today" : ""}">
+        <p class="day__name">${dayLabels[i]} <span class="day__date">${formatDate(date)}</span></p>
+        <p class="day__rest">Rest day</p>
+      </li>
+    `;
+
+    weekDays.insertAdjacentHTML("beforeend", markup);
+  });
+
+  // The range at the top: Monday to Sunday
+  const sunday = new Date(monday);
+  sunday.setDate(monday.getDate() + 6);
+  weekRange.textContent = `${formatDate(monday)} to ${formatDate(sunday)}`;
+};
+
+renderWeek();

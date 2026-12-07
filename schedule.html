@@ -58,87 +58,15 @@
           <h2 class="week__title" id="week-title">This week</h2>
           <div class="week__nav">
             <button class="week__arrow" aria-label="Previous week">&lsaquo;</button>
-            <span class="week__range">12 to 18 Oct</span>
+            <span class="week__range" id="week-range">12 to 18 Oct</span>
             <button class="week__arrow" aria-label="Next week">&rsaquo;</button>
           </div>
         </div>
+    
+    
+        <ul class="week__days" id="week-days"></ul>
 
-        <ul class="week__days">
-          <li class="day day--today">
-            <p class="day__name">Mon <span class="day__date">12 Oct</span></p>
-            <ul class="day__slots">
-              <li class="slot slot--csc slot--done">
-                <p class="slot__subject">CSC 301</p>
-                <p class="slot__time">3:00 PM · 45 min</p>
-              </li>
-              <li class="slot slot--js">
-                <p class="slot__subject">JavaScript</p>
-                <p class="slot__time">7:00 PM · 1 hour</p>
-              </li>
-            </ul>
-          </li>
-          <li class="day">
-            <p class="day__name">Tue <span class="day__date">13 Oct</span></p>
-            <ul class="day__slots">
-              <li class="slot slot--mass">
-                <p class="slot__subject">Mass Comm</p>
-                <p class="slot__time">5:00 PM · 1 hour</p>
-              </li>
-            </ul>
-          </li>
-          <li class="day">
-            <p class="day__name">Wed <span class="day__date">14 Oct</span></p>
-            <ul class="day__slots">
-              <li class="slot slot--js">
-                <p class="slot__subject">JavaScript</p>
-                <p class="slot__time">7:00 PM · 1 hour</p>
-              </li>
-              <li class="slot slot--exam">
-                <p class="slot__subject">Exam prep</p>
-                <p class="slot__time">9:00 PM · 30 min</p>
-              </li>
-            </ul>
-          </li>
-          <li class="day">
-            <p class="day__name">Thu <span class="day__date">15 Oct</span></p>
-            <ul class="day__slots">
-              <li class="slot slot--csc">
-                <p class="slot__subject">CSC 301</p>
-                <p class="slot__time">3:00 PM · 45 min</p>
-              </li>
-            </ul>
-          </li>
-          <li class="day">
-            <p class="day__name">Fri <span class="day__date">16 Oct</span></p>
-            <ul class="day__slots">
-              <li class="slot slot--js">
-                <p class="slot__subject">JavaScript</p>
-                <p class="slot__time">7:00 PM · 1 hour</p>
-              </li>
-            </ul>
-          </li>
-          <li class="day">
-            <p class="day__name">Sat <span class="day__date">17 Oct</span></p>
-            <p class="day__rest">Rest day</p>
-          </li>
-          <li class="day">
-            <p class="day__name">Sun <span class="day__date">18 Oct</span></p>
-            <ul class="day__slots">
-              <li class="slot slot--exam">
-                <p class="slot__subject">Exam prep</p>
-                <p class="slot__time">4:00 PM · 1 hour</p>
-              </li>
-            </ul>
-          </li>
-        </ul>
-
-        <ul class="legend" aria-label="Colour key">
-          <li class="legend__item"><span class="legend__swatch legend__swatch--js"></span>JavaScript</li>
-          <li class="legend__item"><span class="legend__swatch legend__swatch--csc"></span>CSC 301</li>
-          <li class="legend__item"><span class="legend__swatch legend__swatch--mass"></span>Mass Comm</li>
-          <li class="legend__item"><span class="legend__swatch legend__swatch--exam"></span>Exam prep</li>
-          <li class="legend__item"><span class="legend__swatch legend__swatch--done"></span>Completed</li>
-        </ul>
+       <ul class="legend" id="legend" aria-label="Colour key"></ul>
       </section>
 
       <section class="panel session-form" id="new-session" aria-labelledby="form-title">
