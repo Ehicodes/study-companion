@@ -4,9 +4,6 @@ const sessionForm = document.querySelector("#session-form");
 const sessionError = document.querySelector("#session-error");
 const weekDays = document.querySelector('#week-days')
 const weekRange = document.querySelector('#week-range')
-const dayKeys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
-const dayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
 
 // The saved list of sessions (an empty list on the first visit
 const sessions = load("sessions", []);
@@ -74,6 +71,8 @@ sessionForm.addEventListener("submit", function (e) {
 sessionForm.addEventListener("change", clearSessionError);
 
 // The week
+const dayKeys = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+const dayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 // A date written like "12 Oct"
 const formatDate = function (date) {
