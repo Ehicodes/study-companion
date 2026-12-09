@@ -65,7 +65,7 @@ sessionForm.addEventListener("submit", function (e) {
   sessions.push(session);
   save("sessions", sessions);
 
-  console.log(sessions);
+ renderWeek()
 });
 
 // Clear the error as soon as the user changes anything in the form
@@ -89,6 +89,32 @@ const getMonday = function () {
   return monday;
 };
 
+//Changing "19:00" to "7:00PM"
+    const formatTime = function(time) {
+    const [hours, minutes] = time.split(":").map(Number)
+    const period = hours >= 12? "PM" : "AM"
+    const hour12 = hours % 12 || 12 //0 and 12 would give 0, but a clock says 12
+    return `${hour12}:${String(minutes).padStart("2", 0)} ${period}`
+}
+
+const formatDuration  = function(minutes) {
+    if (minutes < 60) return `${minutes} min`
+
+    const hours =  minutes / 60
+    return hours === 1 ? "1 hour" : `${hours} hours`
+}
+
+// One session as a slot
+const generateSlotMarkup = function (session) {
+  return `
+    <li class="slot slot--c0">
+      <p class="slot__subject">${session.subject}</p>
+      <p class="slot__time">${formatTime(session.time)} · ${formatDuration(session.duration)}</p>
+    </li>
+  `;
+}
+
+
 const renderWeek = function () {
   const today = new Date();
   const monday = getMonday();
@@ -103,10 +129,16 @@ const renderWeek = function () {
 
     const isToday = date.toDateString() === today.toDateString();
 
-    const markup = `
+    // The sessions planned for this day, earliest first
+    const daySessions =  sessions.filter((session) => session.days.includes(key)).sort((a, b) => a.time.localeCompare(b.time))
+
+    // Slots if there are sessions, otherwise "Rest day"
+    const dayContent = daySessions.length  === 0 ? `<p class="day__rest">Rest day</p>` : `<ul class="day__slots">${daySessions.map(generateSlotMarkup).join("")}</ul>`
+
+     const markup = `
       <li class="day ${isToday ? "day--today" : ""}">
         <p class="day__name">${dayLabels[i]} <span class="day__date">${formatDate(date)}</span></p>
-        <p class="day__rest">Rest day</p>
+        ${dayContent}
       </li>
     `;
 
