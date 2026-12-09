@@ -140,6 +140,10 @@
 }
 
 /* ---------- Colour legend ---------- */
+.legend:empty {
+  display: none;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;

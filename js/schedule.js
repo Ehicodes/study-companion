@@ -104,10 +104,47 @@ const formatDuration  = function(minutes) {
     return hours === 1 ? "1 hour" : `${hours} hours`
 }
 
+//  Colours and legend 
+const legend = document.querySelector("#legend");
+
+// Each different subject once, in the order they were first saved
+const getSubjects = function () {
+  return [...new Set(sessions.map((session) => session.subject))];
+};
+
+// A subject's colour is its position in that list (it wraps back to c0 after c3)
+const getColour = function (subject) {
+  return `c${getSubjects().indexOf(subject) % 4}`;
+};
+
+// The legend: one item per subject, then "Completed"
+const renderLegend = function () {
+  const subjects = getSubjects();
+
+  // No sessions yet: show no legend at all
+  if (subjects.length === 0) {
+    legend.innerHTML = "";
+    return;
+  }
+
+  const subjectItems = subjects
+    .map(
+      (subject) => `
+        <li class="legend__item"><span class="legend__swatch legend__swatch--${getColour(subject)}"></span>${subject}</li>
+      `,
+    )
+    .join("");
+
+  legend.innerHTML = `
+    ${subjectItems}
+    <li class="legend__item"><span class="legend__swatch legend__swatch--done"></span>Completed</li>
+  `;
+};
+
 // One session as a slot
 const generateSlotMarkup = function (session) {
   return `
-    <li class="slot slot--c0">
+   <li class="slot slot--${getColour(session.subject)}">
       <p class="slot__subject">${session.subject}</p>
       <p class="slot__time">${formatTime(session.time)} · ${formatDuration(session.duration)}</p>
     </li>
@@ -149,6 +186,8 @@ const renderWeek = function () {
   const sunday = new Date(monday);
   sunday.setDate(monday.getDate() + 6);
   weekRange.textContent = `${formatDate(monday)} to ${formatDate(sunday)}`;
+  
+  renderLegend();
 };
 
 renderWeek();
