@@ -127,13 +127,10 @@ const renderLegend = function () {
     return;
   }
 
-  const subjectItems = subjects
-    .map(
-      (subject) => `
+  const subjectItems = subjects.map((subject) => `
         <li class="legend__item"><span class="legend__swatch legend__swatch--${getColour(subject)}"></span>${subject}</li>
       `,
-    )
-    .join("");
+    ).join("");
 
   legend.innerHTML = `
     ${subjectItems}
@@ -150,7 +147,6 @@ const generateSlotMarkup = function (session) {
     </li>
   `;
 }
-
 
 const renderWeek = function () {
   const today = new Date();
