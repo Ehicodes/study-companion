@@ -75,13 +75,7 @@
         <form class="form" id="session-form" novalidate>
           <div class="field">
             <label class="field__label" for="subject">Subject</label>
-            <select class="field__control" id="subject" name="subject">
-              <option>JavaScript</option>
-              <option>CSC 301</option>
-              <option>Mass Comm</option>
-              <option>React</option>
-              <option>Exam prep</option>
-            </select>
+            <select class="field__control" id="subject" name="subject"></select>
           </div>
 
           <fieldset class="field">
@@ -123,12 +117,38 @@
           <p class="session-form__error" id="session-error" role="alert" hidden></p>
 
           <button class="btn btn--primary session-form__save" type="submit">Save session</button>
+
+         <button class="btn btn--outline session-form__cancel" type="button" id="session-cancel-edit" hidden>Cancel edit</button>
         </form>
       </section>
 
     </div>
-
   </main>
+
+  <dialog class="modal" id="session-modal" aria-labelledby="session-modal-title">
+  <div class="modal__form">
+    <h2 class="modal__title" id="session-modal-title">Session</h2>
+    <p class="modal__text" id="session-details"></p>
+
+    <div class="modal__actions">
+      <button type="button" class="btn btn--outline" id="session-close">Close</button>
+      <button type="button" class="btn btn--outline" id="session-edit">Edit</button>
+      <button type="button" class="btn btn--danger" id="session-delete">Delete</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="session-delete-modal" aria-labelledby="session-delete-title">
+  <form class="modal__form" id="session-delete-form">
+    <h2 class="modal__title" id="session-delete-title">Delete session?</h2>
+    <p class="modal__text">This removes it from every day of the week. This can't be undone.</p>
+
+    <div class="modal__actions">
+      <button type="button" class="btn btn--outline" id="session-delete-cancel">Cancel</button>
+      <button type="submit" class="btn btn--danger">Delete</button>
+    </div>
+  </form>
+</dialog>
 
 </body>
 </html>

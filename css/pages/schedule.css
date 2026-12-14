@@ -109,16 +109,32 @@
 
 /* ---------- Session slot (one study session) ---------- */
 .slot {
-  padding: 0.8rem 1rem;
   border-radius: 1rem;
 }
 
-.slot__subject {
-  font-size: 1.3rem;
-  font-weight: 700;
+.slot__button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-radius: inherit;
+  transition: box-shadow 0.15s;
 }
 
+@media (hover: hover) {
+  .slot__button:hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+}
+
+.slot__subject {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+}v
+
 .slot__time {
+  display: block;
   font-size: 1.1rem;
   color: var(--slate);
 }
@@ -346,6 +362,16 @@
   margin-top: 1.2rem;
 }
 
+/* Shown only while editing a session */
+.session-form__cancel {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.session-form__cancel[hidden] {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .option__label,
   .toggle__switch,
@@ -475,9 +501,13 @@
   }
 
   .slot {
-    padding: 0.8rem 1.2rem;
-    line-height: 1.3;
-  }
+  line-height: 1.3;
+}
+
+.slot__button {
+  padding: 0.8rem 1.2rem;
+}
+
 
   .slot__subject {
     font-size: 1.3rem;
