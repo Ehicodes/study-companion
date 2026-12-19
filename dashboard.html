@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages/dashboard.css">
   <script src="js/storage.js" defer></script>
+  <script src="js/helpers.js" defer></script>
   <script src="js/dashboard.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
@@ -46,7 +47,7 @@
 
     <section class="dashboard__intro">
       <h1 class="dashboard__title"></h1>
-      <p class="dashboard__subtitle">One session left today.</p>
+      <p class="dashboard__subtitle" id="dashboard-subtitle">One session left today.</p>
     </section>
 
     <div class="dashboard__columns">
@@ -84,25 +85,7 @@
         <section class="dashboard__section">
           <h2 class="dashboard__heading">Today's plan</h2>
 
-          <ul class="plan-list">
-            <li class="plan-item">
-              <p class="plan-item__time">3:00 PM</p>
-              <div class="plan-item__body">
-                <p class="plan-item__subject">CSC 301</p>
-                <p class="plan-item__duration">45 min</p>
-              </div>
-              <span class="tag tag--done">Done</span>
-            </li>
-
-            <li class="plan-item">
-              <p class="plan-item__time">7:00 PM</p>
-              <div class="plan-item__body">
-                <p class="plan-item__subject">JavaScript</p>
-                <p class="plan-item__duration">1 hour</p>
-              </div>
-              <a href="timer.html" class="btn btn--small btn--highlight">Start</a>
-            </li>
-          </ul>
+          <ul class="plan-list" id="plan-list"></ul>
         </section>
 
         <section class="dashboard__section">
