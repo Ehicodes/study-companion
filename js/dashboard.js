@@ -41,7 +41,7 @@ const generatePlanMarkup = function (session) {
         <p class="plan-item__subject">${session.subject}</p>
         <p class="plan-item__duration">${formatDuration(session.duration)}</p>
       </div>
-      <a href="timer.html" class="btn btn--small btn--highlight">Start</a>
+      <a href="timer.html?id=${session.id}" class="btn btn--small btn--highlight">Start</a>
     </li>
   `
 }
